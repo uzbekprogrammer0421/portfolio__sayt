@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #050b14;
+    color: #cbd5e1;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #050b14; }
+  ::-webkit-scrollbar-thumb { background: #00d4aa; border-radius: 2px; }
+
+  input, textarea {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    color: #e2e8f0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #00d4aa;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #475569;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-teal-400 to-sky-500 text-[#050b14] font-syne font-bold
+           px-6 py-3 rounded-lg text-sm tracking-wide border-none cursor-pointer
+           transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_#00d4aa44];
+  }
+
+  .btn-outline {
+    @apply bg-transparent font-syne font-bold px-6 py-3 rounded-lg text-sm tracking-wide
+           border border-slate-800 text-slate-400 cursor-pointer transition-all duration-200
+           hover:border-teal-400 hover:text-teal-400;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  .animate-fadeUp {
+    animation: fadeUp 0.7s ease forwards;
+  }
+}
